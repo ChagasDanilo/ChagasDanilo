@@ -2,29 +2,244 @@
 
 @theme inline {
   --color-background: #0a0a0a;
-  --color-foreground: #ededed;
+  --color-surface: #111113;
+  --color-surface-card: #16161a;
+  --color-foreground: #f4f4f5;
+  --color-muted: #a1a1aa;
+  --color-accent: #7c3aed;
+  --color-accent-bright: #a78bfa;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-* {
-  scroll-behavior: smooth;
+:root {
+  --target-size: 44px;
+}
+
+html {
+  scroll-padding-top: calc(5rem + env(safe-area-inset-top, 0px));
+  scrollbar-width: thin;
+  scrollbar-color: rgba(124, 58, 237, 0.5) #0a0a0a;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
-  background: #0a0a0a;
-  color: #ededed;
+  background: var(--color-background);
+  color: var(--color-foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+
+/* Site-wide ambient backdrop (see PageBackground.tsx) */
+.page-background {
+  background: var(--color-background);
+}
+
+.page-background__glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60rem 36rem at 88% -8%, rgba(124, 58, 237, 0.16), transparent 70%),
+    radial-gradient(48rem 32rem at -6% 104%, rgba(79, 70, 229, 0.11), transparent 70%),
+    radial-gradient(32rem 24rem at 100% 100%, rgba(192, 38, 211, 0.05), transparent 70%),
+    radial-gradient(120% 80% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.45) 100%);
+}
+
+.page-background__grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Hero backdrop: drifting aurora + topographic contour lines */
+.hero-aurora {
+  background:
+    radial-gradient(ellipse 42% 48% at 74% 42%, rgba(124, 58, 237, 0.2), transparent 70%),
+    radial-gradient(ellipse 30% 34% at 58% 70%, rgba(192, 38, 211, 0.08), transparent 70%),
+    radial-gradient(ellipse 34% 40% at 22% 30%, rgba(79, 70, 229, 0.07), transparent 70%);
+}
+
+.hero-topography {
+  inset: -4%;
+  opacity: 0.11;
+  background: url("/hero-topography.svg") 70% 45% / cover no-repeat;
+  mask-image: radial-gradient(ellipse 75% 70% at 60% 45%, #000 30%, transparent 85%);
+}
+
+/* Tall, narrow hero on phones: denser lines and a stronger, top-weighted fade */
+@media (max-width: 767px) {
+  .hero-topography {
+    opacity: 0.16;
+    background-size: auto 75%;
+    background-position: 65% 0;
+    mask-image: radial-gradient(ellipse 120% 55% at 60% 20%, #000 35%, transparent 90%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-aurora {
+    animation: hero-aurora-drift 22s ease-in-out infinite alternate;
+  }
+
+  .hero-topography {
+    animation: hero-topography-drift 60s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes hero-aurora-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-3%, 2%, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(2%, -2%, 0) scale(0.98);
+  }
+}
+
+@keyframes hero-topography-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-1.5%, 1%, 0) scale(1.04);
+  }
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-accent-bright);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  background: var(--color-accent);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 0.15s ease-out;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* Responsive mobile navigation popover (collapsed below md / 768px) */
+@media (max-width: 767px) {
+  .menu-toggle-btn {
+    anchor-name: --menu-button;
+  }
+
+  .site-menu[popover] {
+    position: fixed;
+    inset: auto;
+    inset-block-start: calc(4.25rem + env(safe-area-inset-top, 0px));
+    inset-inline-end: max(1.5rem, env(safe-area-inset-right, 0px));
+    inline-size: min(85dvw, 20rem);
+    max-inline-size: calc(100dvw - 2rem);
+    max-block-size: calc(100dvh - 6rem);
+    margin: 0.5rem 0 0;
+    overflow-y: auto;
+  }
+
+  @supports (inset-block-start: anchor(bottom)) {
+    .site-menu[popover] {
+      inset-block-start: anchor(--menu-button bottom);
+      inset-inline-end: anchor(--menu-button right);
+    }
+  }
+
+  .site-menu[popover]:is(:popover-open, .\:popover-open) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .site-menu[popover]::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(4px);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .site-menu[popover] {
+      opacity: 0;
+      translate: 0 -8px;
+      transition:
+        opacity 0.18s ease-out,
+        translate 0.18s ease-out,
+        display 0.18s ease-out,
+        overlay 0.18s ease-out;
+      transition-behavior: allow-discrete;
+    }
+
+    .site-menu[popover]:is(:popover-open, .\:popover-open) {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    @starting-style {
+      .site-menu[popover]:is(:popover-open, .\:popover-open) {
+        opacity: 0;
+        translate: 0 -8px;
+      }
+    }
+  }
+}
+
+/* Balanced wrapping for compact hero app tabs with progressive fallback */
+.hero-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  flex-wrap: balance;
+  gap: 0.375rem;
+}
+
+/* Subgrid alignment for 2-column project cards so titles, descriptions, tech stacks, and link bars align across paired siblings */
+@media (min-width: 768px) {
+  .projects-subgrid-card {
+    grid-row: span 4;
+    display: grid;
+    grid-template-rows: auto 1fr auto auto;
+    grid-template-rows: subgrid;
+    row-gap: 1rem;
+  }
 }
 
 ::selection {
-  background: #7c3aed40;
-  color: #fff;
+  background: rgba(124, 58, 237, 0.35);
+  color: #ffffff;
 }
 
 ::-webkit-scrollbar {
-  width: 4px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -32,6 +247,6 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #7c3aed60;
-  border-radius: 2px;
+  background: rgba(124, 58, 237, 0.5);
+  border-radius: 3px;
 }

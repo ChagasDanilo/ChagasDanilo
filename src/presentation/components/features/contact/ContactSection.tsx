@@ -1,59 +1,30 @@
-'use client';
-
-import { motion } from 'framer-motion';
 import { Mail, MapPin } from 'lucide-react';
 import { GitHubIcon, LinkedInIcon } from '@/src/presentation/components/ui/icons';
 import { SectionWrapper } from '@/src/presentation/components/ui/SectionWrapper';
 import type { Profile } from '@/src/domain/entities/Profile';
 
-interface Props {
+type Props = {
   profile: Profile;
-}
+};
 
 export function ContactSection({ profile }: Props) {
   return (
-    <SectionWrapper id="contact" className="bg-[#0d0d0d]">
+    <SectionWrapper id="contact" surface="base" spacing="spacious">
       <div className="text-center max-w-2xl mx-auto">
-        <motion.p
-          className="text-xs font-mono tracking-[0.25em] uppercase text-violet-400 mb-4"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-        >
-          {'// contato'}
-        </motion.p>
-        <motion.h2
-          className="text-4xl sm:text-5xl font-bold text-white mb-6"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.1 }}
-        >
+        <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-5">
           Vamos trabalhar juntos?
-        </motion.h2>
-        <motion.p
-          className="text-zinc-400 text-lg mb-10 leading-relaxed"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
-        >
+        </h2>
+        <p className="text-zinc-300 text-base sm:text-lg mb-9 leading-relaxed max-w-[52ch] mx-auto">
           Estou aberto a novas oportunidades, projetos freelance e colaborações. Se quiser conversar, minha caixa de entrada está sempre aberta.
-        </motion.p>
+        </p>
 
-        <motion.div
-          className="flex flex-col sm:flex-row gap-4 justify-center mb-14"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
-        >
+        <div className="flex flex-col sm:flex-row gap-3.5 justify-center mb-10">
           {profile.socialLinks.email && (
             <a
               href={`mailto:${profile.socialLinks.email}`}
-              className="flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-violet-600 text-white font-medium hover:bg-violet-500 transition-all duration-300 shadow-lg shadow-violet-900/40"
+              className="inline-flex items-center justify-center gap-2 min-h-12 px-8 py-3 rounded-full bg-violet-600 text-white font-medium hover:bg-violet-500 transition-colors duration-200 shadow-lg shadow-violet-950/60"
             >
-              <Mail size={16} />
+              <Mail size={16} aria-hidden="true" />
               Enviar email
             </a>
           )}
@@ -61,34 +32,29 @@ export function ContactSection({ profile }: Props) {
             href={profile.socialLinks.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-white/5 border border-white/10 text-white font-medium hover:border-violet-500 hover:bg-white/10 transition-all duration-300"
+            className="inline-flex items-center justify-center gap-2 min-h-12 px-8 py-3 rounded-full bg-white/[0.05] border border-white/15 text-zinc-100 font-medium hover:border-violet-400/60 hover:bg-white/[0.1] transition-colors duration-200"
           >
             <LinkedInIcon size={16} />
             LinkedIn
           </a>
-        </motion.div>
+        </div>
 
-        <motion.div
-          className="flex items-center justify-center gap-6 text-zinc-600 text-sm"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4 }}
-        >
-          <a href={profile.socialLinks.github} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-zinc-400 text-sm">
+          <a
+            href={profile.socialLinks.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-white transition-colors inline-flex items-center gap-1.5 min-h-[var(--target-size)] px-2.5 rounded-lg"
+          >
             <GitHubIcon size={14} />
-            GitHub
+            <span>GitHub</span>
           </a>
-          <span>·</span>
-          <span className="flex items-center gap-1.5">
-            <MapPin size={14} />
-            {profile.location}
+          <span aria-hidden="true">·</span>
+          <span className="inline-flex items-center gap-1.5">
+            <MapPin size={14} aria-hidden="true" />
+            <span>{profile.location}</span>
           </span>
-        </motion.div>
-      </div>
-
-      <div className="mt-20 pt-8 border-t border-white/5 text-center text-zinc-700 text-xs font-mono">
-        © {new Date().getFullYear()} {profile.name} — construído com Next.js & ♥
+        </div>
       </div>
     </SectionWrapper>
   );

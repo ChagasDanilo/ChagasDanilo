@@ -1,6 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { MotionProvider } from "@/src/presentation/components/ui/MotionProvider";
+import { PageBackground } from "@/src/presentation/components/ui/PageBackground";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,17 +15,23 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+export const viewport: Viewport = {
+  themeColor: "#0a0a0a",
+  colorScheme: "dark",
+  viewportFit: "cover",
+};
+
 export const metadata: Metadata = {
-  title: "Danilo Chagas Amorim — Software Engineer",
-  description: "Portfolio de Danilo Chagas Amorim, Software Engineer especialista em React Native, TypeScript e desenvolvimento mobile.",
-  icons: {
-    icon: '/icon.svg',
-  },
+  title: "Danilo Chagas | Senior Software Engineer",
+  description: "Portfolio de Danilo Chagas, Senior Software Engineer especialista em Mobile e Full Stack (React Native, Expo, TypeScript, Node.js, NestJS, AWS e GCP).",
   openGraph: {
-    title: "Danilo Chagas Amorim — Software Engineer",
-    description: "Mobile & Full Stack Developer. Especialista em React Native, TypeScript e arquitetura limpa.",
+    title: "Danilo Chagas | Senior Software Engineer",
+    description: "Senior Software Engineer | Mobile & Full Stack | React Native | Expo | TypeScript | Node.js | NestJS | AWS & GCP.",
     type: "website",
     locale: "pt_BR",
+  },
+  other: {
+    "text-scale": "scale",
   },
 };
 
@@ -34,11 +42,12 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="pt-BR"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        {children}
+        <PageBackground />
+        <MotionProvider>{children}</MotionProvider>
         <Analytics />
       </body>
     </html>

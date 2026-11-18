@@ -12,5 +12,7 @@ export interface Profile {
   avatarUrl: string;
   location: string;
   company: string;
+  /** Short production-impact facts shown alongside the hero showcase. */
+  highlights: string[];
   socialLinks: SocialLinks;
 }

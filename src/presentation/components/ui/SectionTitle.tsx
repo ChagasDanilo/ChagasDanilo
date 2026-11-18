@@ -1,16 +1,21 @@
-interface Props {
-  label: string;
+type Props = {
   title: string;
-}
+  subtitle?: string;
+};
 
-export function SectionTitle({ label, title }: Props) {
+/** Section heading hierarchy without decorative eyebrow kickers. */
+export function SectionTitle({ title, subtitle }: Props) {
   return (
-    <div className="mb-14">
-      <span className="text-xs font-mono tracking-[0.25em] uppercase text-violet-400">
-        {label}
-      </span>
-      <h2 className="mt-2 text-3xl font-bold text-white">{title}</h2>
-      <div className="mt-4 h-px w-12 bg-violet-500" />
+    <div className="mb-10 sm:mb-12">
+      <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+        {title}
+      </h2>
+      {subtitle && (
+        <p className="mt-3 text-base text-zinc-400 max-w-2xl leading-relaxed">
+          {subtitle}
+        </p>
+      )}
+      <div className="mt-4 h-0.5 w-10 rounded-full bg-violet-500" aria-hidden="true" />
     </div>
   );
 }

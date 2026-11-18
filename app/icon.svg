@@ -1,18 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <radialGradient id="g" cx="25%" cy="25%" r="65%">
-      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
-    </radialGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#231a3d"/>
+      <stop offset="1" stop-color="#0b0a0f"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c4b5fd"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
   </defs>
-  <rect width="32" height="32" rx="6" fill="#0a0a0a"/>
-  <rect width="32" height="32" rx="6" fill="url(#g)"/>
-  <text
-    x="3" y="23"
-    font-family="ui-monospace,SFMono-Regular,Consolas,monospace"
-    font-size="17"
-    font-weight="800"
-    fill="#ffffff"
-    letter-spacing="-0.5">DC</text>
-  <circle cx="28.5" cy="22" r="2.5" fill="#7c3aed"/>
+  <rect width="64" height="64" rx="15" fill="url(#bg)"/>
+  <rect x=".75" y=".75" width="62.5" height="62.5" rx="14.25" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="1.5"/>
+  <g fill="none" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10.5 20.5H15.5A11.5 11.5 0 0 1 15.5 43.5H10.5Z" stroke="#fff"/>
+    <path d="M53.5 24A11.5 11.5 0 1 0 53.5 40" stroke="url(#accent)"/>
+  </g>
 </svg>
