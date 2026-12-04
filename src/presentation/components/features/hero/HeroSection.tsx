@@ -1,19 +1,9 @@
-'use client';
-
 import Image from 'next/image';
-import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowDown, ArrowUpRight, ExternalLink, Mail, MapPin } from 'lucide-react';
-import { useState, useRef, type KeyboardEvent } from 'react';
-import {
-  AndroidIcon,
-  AppleIcon,
-  GitHubIcon,
-  LinkedInIcon,
-} from '@/src/presentation/components/ui/icons';
+import { ArrowRight, Code2, Mail } from 'lucide-react';
+import { Badge } from '@/src/presentation/components/ui/Badge';
+import { GitHubIcon, LinkedInIcon } from '@/src/presentation/components/ui/icons';
 import type { Profile } from '@/src/domain/entities/Profile';
 import type { Project } from '@/src/domain/entities/Project';
-
-const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
 
 type Props = {
   profile: Profile;
@@ -21,300 +11,184 @@ type Props = {
 };
 
 export function HeroSection({ profile, projects }: Props) {
-  const publishedApps = projects.filter((p) => Boolean(p.androidUrl || p.iosUrl));
-  const [selectedIndex, setSelectedIndex] = useState(0);
-  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
-
-  const activeApp = publishedApps[selectedIndex] ?? publishedApps[0];
-  const leadBio = profile.bio.split('\n')[0];
-
-  const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
-    const count = publishedApps.length;
-    if (count === 0) return;
-
-    let nextIndex: number | null = null;
-    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
-      nextIndex = (index + 1) % count;
-    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
-      nextIndex = (index - 1 + count) % count;
-    } else if (event.key === 'Home') {
-      nextIndex = 0;
-    } else if (event.key === 'End') {
-      nextIndex = count - 1;
-    }
-
-    if (nextIndex !== null) {
-      event.preventDefault();
-      setSelectedIndex(nextIndex);
-      tabRefs.current[nextIndex]?.focus();
-    }
-  };
+  const publishedAppsCount = projects.filter((p) => Boolean(p.androidUrl || p.iosUrl)).length;
+  const leadBio = profile.bio.split('\n')[0].trim();
+  const nameParts = profile.name.trim().split(/\s+/);
+  const firstName = nameParts[0] ?? profile.name;
+  const lastName = nameParts.slice(1).join(' ');
 
   return (
     <section
       id="top"
-      className="relative min-h-dvh pt-24 pb-12 sm:pt-28 sm:pb-16 px-6 flex items-center overflow-clip"
+      className="relative bg-bg-base text-fg-base pt-28 pb-16 sm:pt-36 sm:pb-24 overflow-x-clip"
     >
-      {/* Slowly drifting aurora light behind the showcase artifact */}
-      <div aria-hidden="true" className="hero-aurora absolute inset-0 pointer-events-none" />
+      {/* Flat geometric Desenvolve Tech architectural accents */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 -right-40 w-[560px] h-[560px] rounded-full bg-bg-navy-soft opacity-60"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-52 -left-32 w-[320px] h-[320px] rounded-full bg-bg-teal-soft opacity-60"
+      />
 
-      {/* Organic topographic contour lines, faded out toward the edges */}
-      <div aria-hidden="true" className="hero-topography absolute inset-0 pointer-events-none" />
+      <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* Left Column: Personal split-tone display headline + CTAs + social bar */}
+          <div className="lg:col-span-7 min-w-0 flex flex-col items-start text-start">
+            <Badge variant="teal" dot mono>
+              {`${profile.title} · ${profile.subtitle}`}
+            </Badge>
 
-      <div className="relative z-10 max-w-5xl w-full mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-[1.06fr_0.94fr] gap-10 lg:gap-12 items-center">
-          {/* Left column: Primary voice, value proposition, and actions */}
-          <div className="flex flex-col items-start text-start">
-            <motion.h1
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
-              className="text-[clamp(2.5rem,1.45rem+4.1vw,4.25rem)] font-bold text-white leading-[1.03] tracking-[-0.03em]"
-            >
-              {profile.name}
-            </motion.h1>
+            <h1 className="mt-6 text-[clamp(2.7rem,1.8rem+3.8vw,4.75rem)] font-extrabold leading-[1.03] tracking-[-0.035em] text-fg-base">
+              <span>{firstName}</span>
+              {lastName && (
+                <>
+                  {' '}
+                  <span className="text-fg-accent">{lastName}</span>
+                </>
+              )}
+            </h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.06, ease: EASE_OUT_EXPO }}
-              className="mt-3 text-lg sm:text-xl font-medium text-zinc-200 tracking-tight"
-            >
-              {profile.title} · {profile.subtitle}
-            </motion.p>
+            <p className="mt-3 text-lg sm:text-2xl font-bold tracking-[-0.015em] text-fg-base">
+              {`${profile.subtitle} · React Native, Expo & Node.js`}
+            </p>
 
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.12, ease: EASE_OUT_EXPO }}
-              className="mt-6 text-base sm:text-lg text-zinc-300 max-w-[52ch] leading-relaxed"
-            >
+            <p className="mt-5 text-[15px] sm:text-base text-fg-secondary max-w-[52ch] leading-relaxed">
               {leadBio}
-            </motion.p>
+            </p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.18, ease: EASE_OUT_EXPO }}
-              className="mt-8 flex items-center gap-2.5 flex-wrap"
-            >
+            {/* Primary & Secondary CTAs */}
+            <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <a
                 href="#projects"
-                className="inline-flex items-center justify-center gap-2 min-h-[var(--target-size)] px-6 py-2.5 rounded-full bg-violet-600 text-white text-sm font-medium hover:bg-violet-500 transition-colors duration-200 shadow-lg shadow-violet-950/60"
+                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-2.5 rounded-xl bg-bg-primary text-white text-sm font-semibold hover:bg-bg-primary-hover transition-colors duration-200 shadow-ds-brand"
               >
-                <span>Ver projetos</span>
-                <ArrowDown size={15} aria-hidden="true" />
+                <span>Ver Projetos</span>
+                <ArrowRight size={16} aria-hidden="true" />
               </a>
-              {profile.socialLinks.email && (
-                <a
-                  href={`mailto:${profile.socialLinks.email}`}
-                  title="Email"
-                  className="inline-flex items-center justify-center gap-2 size-[var(--target-size)] sm:size-auto sm:min-h-[var(--target-size)] sm:px-5 sm:py-2.5 rounded-full bg-white/[0.05] border border-white/15 text-zinc-100 text-sm font-medium hover:bg-white/[0.1] hover:border-violet-400/60 transition-colors duration-200"
-                >
-                  <Mail size={16} aria-hidden="true" />
-                  <span className="sr-only sm:not-sr-only">Email</span>
-                </a>
-              )}
+
               <a
-                href={profile.socialLinks.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn (abre em nova aba)"
-                title="LinkedIn"
-                className="inline-flex items-center justify-center size-[var(--target-size)] rounded-full bg-white/[0.05] border border-white/15 text-zinc-100 hover:bg-white/[0.1] hover:border-violet-400/60 transition-colors duration-200"
+                href="#contact"
+                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-2.5 rounded-xl bg-bg-card border border-border-strong text-fg-base text-sm font-semibold hover:border-fg-accent hover:text-fg-accent transition-colors duration-200 shadow-ds-xs"
               >
-                <LinkedInIcon size={17} />
+                <span>Entrar em Contato</span>
               </a>
+            </div>
+
+            {/* Social icon row */}
+            <div className="mt-7 flex items-center gap-3">
               <a
                 href={profile.socialLinks.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub (abre em nova aba)"
-                title="GitHub"
-                className="inline-flex items-center justify-center size-[var(--target-size)] rounded-full bg-white/[0.05] border border-white/15 text-zinc-100 hover:bg-white/[0.1] hover:border-violet-400/60 transition-colors duration-200"
+                className="inline-flex items-center justify-center size-11 rounded-xl bg-bg-card border border-border-base text-fg-secondary hover:text-fg-accent hover:border-border-teal-soft shadow-ds-xs transition-colors duration-200"
               >
-                <GitHubIcon size={17} />
+                <GitHubIcon size={18} />
               </a>
-            </motion.div>
+              <a
+                href={profile.socialLinks.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn (abre em nova aba)"
+                className="inline-flex items-center justify-center size-11 rounded-xl bg-bg-card border border-border-base text-fg-secondary hover:text-fg-accent hover:border-border-teal-soft shadow-ds-xs transition-colors duration-200"
+              >
+                <LinkedInIcon size={18} />
+              </a>
+              {profile.socialLinks.email && (
+                <a
+                  href={`mailto:${profile.socialLinks.email}`}
+                  aria-label="Enviar email"
+                  className="inline-flex items-center justify-center size-11 rounded-xl bg-bg-card border border-border-base text-fg-secondary hover:text-fg-accent hover:border-border-teal-soft shadow-ds-xs transition-colors duration-200"
+                >
+                  <Mail size={18} aria-hidden="true" />
+                </a>
+              )}
+            </div>
           </div>
 
-          {/* Right column: Interactive Published Apps Showcase */}
-          {activeApp && (
-            <motion.aside
-              aria-label="Apps em produção publicados nas lojas"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.14, ease: EASE_OUT_EXPO }}
-              className="w-full rounded-2xl bg-[var(--color-surface)] border border-white/10 shadow-[0_24px_64px_-24px_rgba(0,0,0,0.85)] ring-1 ring-inset ring-white/[0.04] overflow-hidden"
-            >
-              {/* Profile & context header */}
-              <div className="flex flex-wrap items-center justify-between gap-2.5 px-5 py-3.5 border-b border-white/[0.07] bg-white/[0.02]">
-                <div className="flex items-center gap-3 min-w-0">
-                  <Image
-                    src={profile.avatarUrl}
-                    alt={profile.name}
-                    width={40}
-                    height={40}
-                    priority
-                    className="w-10 h-10 rounded-xl object-cover border border-white/15 shrink-0"
-                  />
-                  <div className="min-w-0">
-                    <h2 className="text-sm font-semibold text-white">
-                      Apps em produção
-                    </h2>
-                    <p className="text-xs text-zinc-400 flex items-center gap-1">
-                      <MapPin size={11} className="text-violet-400 shrink-0" aria-hidden="true" />
-                      <span>{profile.company} · {profile.location}</span>
-                    </p>
-                  </div>
-                </div>
-                <span className="shrink-0 whitespace-nowrap text-xs font-mono tabular-nums text-zinc-300 bg-white/[0.05] border border-white/10 px-2.5 py-1 rounded-md">
-                  {publishedApps.length} apps nas lojas
-                </span>
-              </div>
-
-              {/* Balanced intrinsic pill selector for published apps */}
+          {/* Right Column: Sculptural Portrait Showcase with Floating Stat & Code Badges */}
+          <div className="lg:col-span-5 min-w-0 flex justify-center lg:justify-end">
+            <div className="relative w-full max-w-[360px] px-4 py-5 sm:px-6">
+              {/* Architectural concentric backing geometry */}
               <div
-                role="tablist"
-                aria-label="Aplicativos publicados em produção"
-                className="hero-tablist p-2.5 border-b border-white/[0.07] bg-[#0d0d10]"
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-8 inset-y-2 rounded-[2.25rem] border border-border-teal-soft bg-bg-navy-soft -rotate-3"
+              />
+
+              {/* Framed Portrait Container */}
+              <div className="relative aspect-[4/4.5] w-full overflow-hidden rounded-[2rem] border-2 border-border-strong bg-bg-card shadow-ds-xl">
+                <Image
+                  src={profile.avatarUrl}
+                  alt={profile.name}
+                  width={420}
+                  height={472}
+                  priority
+                  sizes="(max-width: 1023px) 340px, 360px"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+
+              {/* Floating Top-Right Live Production Proof Pill */}
+              <div className="absolute top-1 right-0 sm:-right-2 rounded-xl bg-bg-card/95 backdrop-blur-md border border-border-base px-3.5 py-2 shadow-ds-lg">
+                <div className="flex items-center gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="size-2 rounded-full bg-teal-500 shrink-0"
+                  />
+                  <span className="text-xs font-bold text-fg-base tabular-nums">
+                    {`${publishedAppsCount} apps nas lojas`}
+                  </span>
+                </div>
+                <p className="mt-0.5 pl-4 font-mono text-[10px] font-medium text-fg-accent tabular-nums">
+                  99%+ crash-free
+                </p>
+              </div>
+
+              {/* Floating Bottom-Left Experience Stat Card (inspired by reference) */}
+              <div className="absolute -bottom-1 left-0 sm:-left-3 rounded-2xl bg-bg-card/95 backdrop-blur-md border border-border-base px-4 py-3 shadow-ds-lg">
+                <p className="text-2xl font-extrabold tracking-[-0.03em] leading-none text-fg-accent tabular-nums">
+                  ~9 anos
+                </p>
+                <p className="mt-1 text-xs font-medium text-fg-secondary">
+                  de Experiência
+                </p>
+              </div>
+
+              {/* Floating Bottom-Right Code Emblem Tile (inspired by reference) */}
+              <div
+                aria-hidden="true"
+                className="absolute bottom-3 right-0 sm:-right-2 size-14 rounded-2xl bg-bg-primary text-white shadow-ds-brand border border-white/15 flex items-center justify-center"
               >
-                {publishedApps.map((app, index) => {
-                  const isSelected = index === selectedIndex;
-                  return (
-                    <button
-                      key={app.id}
-                      ref={(el) => {
-                        tabRefs.current[index] = el;
-                      }}
-                      type="button"
-                      role="tab"
-                      id={`hero-tab-${app.id}`}
-                      aria-selected={isSelected}
-                      aria-controls={`hero-panel-${app.id}`}
-                      tabIndex={isSelected ? 0 : -1}
-                      onClick={() => setSelectedIndex(index)}
-                      onKeyDown={(e) => handleTabKeyDown(e, index)}
-                      className={`relative shrink-0 min-h-[var(--target-size)] px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
-                        isSelected
-                          ? 'text-white'
-                          : 'text-zinc-400 hover:text-zinc-200 hover:bg-white/[0.03]'
-                      }`}
-                    >
-                      {isSelected && (
-                        <motion.span
-                          layoutId="hero-app-pill"
-                          aria-hidden="true"
-                          transition={{ duration: 0.24, ease: EASE_OUT_EXPO }}
-                          className="absolute inset-0 rounded-lg bg-white/[0.08] border border-violet-500/40"
-                        />
-                      )}
-                      <span className="relative z-10 whitespace-nowrap">{app.name}</span>
-                    </button>
-                  );
-                })}
+                <Code2 size={24} />
               </div>
-
-              {/* Active app detail panel */}
-              <div className="p-5 min-h-[12.5rem] flex flex-col justify-between">
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.div
-                    key={activeApp.id}
-                    role="tabpanel"
-                    id={`hero-panel-${activeApp.id}`}
-                    aria-labelledby={`hero-tab-${activeApp.id}`}
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -4 }}
-                    transition={{ duration: 0.18, ease: EASE_OUT_EXPO }}
-                    className="flex flex-col flex-1"
-                  >
-                    <div className="flex items-center justify-between gap-2 mb-2">
-                      <h3 className="text-base font-semibold text-white tracking-tight">
-                        {activeApp.name}
-                      </h3>
-                      <a
-                        href="#projects"
-                        aria-label={`Ver detalhes de ${activeApp.name} na seção de projetos`}
-                        className="shrink-0 inline-flex items-center gap-1 min-h-[var(--target-size)] px-2 -my-1.5 -mr-2 rounded-lg text-xs font-medium text-violet-300 hover:text-violet-200 transition-colors"
-                      >
-                        <span>Detalhes</span>
-                        <ArrowUpRight size={13} aria-hidden="true" />
-                      </a>
-                    </div>
-
-                    <p className="text-sm text-zinc-300 leading-relaxed mb-4">
-                      {activeApp.description}
-                    </p>
-
-                    <ul
-                      className="flex flex-wrap gap-1.5 mb-4"
-                      aria-label={`Tecnologias de ${activeApp.name}`}
-                    >
-                      {activeApp.techStack.map((tech) => (
-                        <li
-                          key={tech}
-                          className="text-xs px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.08] text-zinc-300"
-                        >
-                          {tech}
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="mt-auto flex flex-wrap gap-2">
-                      {activeApp.androidUrl && (
-                        <a
-                          href={activeApp.androidUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 min-h-[var(--target-size)] px-3 py-1.5 rounded-lg bg-[#3ddc84]/10 border border-[#3ddc84]/25 text-[#4ade80] text-xs font-medium hover:bg-[#3ddc84]/20 transition-colors"
-                        >
-                          <AndroidIcon size={13} />
-                          <span>Google Play</span>
-                          <span className="sr-only"> de {activeApp.name}</span>
-                        </a>
-                      )}
-                      {activeApp.iosUrl && (
-                        <a
-                          href={activeApp.iosUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 min-h-[var(--target-size)] px-3 py-1.5 rounded-lg bg-white/[0.06] border border-white/15 text-zinc-100 text-xs font-medium hover:bg-white/[0.12] transition-colors"
-                        >
-                          <AppleIcon size={13} />
-                          <span>App Store</span>
-                          <span className="sr-only"> de {activeApp.name}</span>
-                        </a>
-                      )}
-                      {activeApp.url && activeApp.url !== activeApp.repoUrl && (
-                        <a
-                          href={activeApp.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 min-h-[var(--target-size)] px-3 py-1.5 rounded-lg bg-white/[0.05] border border-white/10 text-zinc-200 text-xs font-medium hover:text-white hover:border-white/25 transition-colors"
-                        >
-                          <ExternalLink size={13} aria-hidden="true" />
-                          <span>Web</span>
-                          <span className="sr-only"> de {activeApp.name}</span>
-                        </a>
-                      )}
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-
-              {/* Grounded production engineering footer inside card */}
-              <ul className="px-5 py-3 border-t border-white/[0.07] bg-[#0d0d10] flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-zinc-400 tabular-nums">
-                {profile.highlights.map((highlight) => (
-                  <li key={highlight} className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                    <span aria-hidden="true" className="size-1 rounded-full bg-violet-400/80" />
-                    {highlight}
-                  </li>
-                ))}
-              </ul>
-            </motion.aside>
-          )}
+            </div>
+          </div>
         </div>
+
+        {/* Clean grounding proof strip */}
+        <ul
+          aria-label="Indicadores de impacto em produção"
+          className="mt-14 sm:mt-16 grid grid-cols-1 sm:grid-cols-3 gap-4"
+        >
+          {profile.highlights.map((highlight, idx) => (
+            <li
+              key={highlight}
+              className="rounded-2xl border border-border-base bg-bg-card px-5 py-4 shadow-ds-xs flex items-center gap-3.5"
+            >
+              <span
+                aria-hidden="true"
+                className="font-mono text-xs font-semibold text-fg-accent bg-bg-teal-soft border border-border-teal-soft rounded-lg px-2.5 py-1 tabular-nums shrink-0"
+              >
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+              <span className="text-sm font-semibold text-fg-base tracking-[-0.01em] tabular-nums">
+                {highlight}
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

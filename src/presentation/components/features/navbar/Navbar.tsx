@@ -1,17 +1,26 @@
 'use client';
 
-import { motion, useScroll, useTransform } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { useState, useEffect, useRef, useSyncExternalStore } from 'react';
 import { Logo } from '@/src/presentation/components/ui/Logo';
+import { ThemeToggle } from '@/src/presentation/components/ui/ThemeToggle';
 
-const LINKS = [
+const NAV_LINKS = [
+  { href: '#top', label: 'Início' },
   { href: '#about', label: 'Sobre' },
-  { href: '#experience', label: 'Experiência' },
+  { href: '#skills', label: 'Stack' },
   { href: '#projects', label: 'Projetos' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#certificates', label: 'Formação' },
+  { href: '#experience', label: 'Experiência' },
   { href: '#contact', label: 'Contato' },
+] as const;
+
+const TRACKED_SECTIONS = [
+  'about',
+  'skills',
+  'projects',
+  'experience',
+  'certificates',
+  'contact',
 ] as const;
 
 const WIDE_QUERY = '(min-width: 768px)';
@@ -26,7 +35,6 @@ function getIsWide() {
   return window.matchMedia(WIDE_QUERY).matches;
 }
 
-// Popover support never changes at runtime, so there is nothing to subscribe to.
 function subscribeNever() {
   return () => {};
 }
@@ -36,42 +44,42 @@ function getPopoverSupported() {
 }
 
 export function Navbar() {
-  const { scrollY } = useScroll();
-  const bgOpacity = useTransform(scrollY, [0, 80], [0, 1]);
-  const [active, setActive] = useState('');
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState('top');
   const [mobileOpen, setMobileOpen] = useState(false);
   const isWide = useSyncExternalStore(subscribeWide, getIsWide, () => false);
   const popoverSupported = useSyncExternalStore(subscribeNever, getPopoverSupported, () => true);
   const menuRef = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
-    const updateActive = () => {
-      const sections = LINKS.map((l) => l.href.slice(1));
+    const updateScrollState = () => {
+      setScrolled(window.scrollY > 12);
+
       const atBottom =
         window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
 
       if (atBottom) {
-        setActive(sections[sections.length - 1]);
+        setActive('contact');
         return;
       }
 
-      const threshold = window.scrollY + 140;
-      let current = '';
-      for (const id of sections) {
+      const threshold = window.scrollY + 160;
+      let current = 'top';
+      for (const id of TRACKED_SECTIONS) {
         const el = document.getElementById(id);
         if (el && el.offsetTop <= threshold) {
-          current = id;
+          current = id === 'certificates' ? 'experience' : id;
         }
       }
       setActive(current);
     };
 
-    updateActive();
-    window.addEventListener('scroll', updateActive, { passive: true });
-    window.addEventListener('hashchange', updateActive);
+    updateScrollState();
+    window.addEventListener('scroll', updateScrollState, { passive: true });
+    window.addEventListener('hashchange', updateScrollState);
     return () => {
-      window.removeEventListener('scroll', updateActive);
-      window.removeEventListener('hashchange', updateActive);
+      window.removeEventListener('scroll', updateScrollState);
+      window.removeEventListener('hashchange', updateScrollState);
     };
   }, []);
 
@@ -117,42 +125,24 @@ export function Navbar() {
   const usePopoverAttr = popoverSupported && !isWide;
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 pt-[env(safe-area-inset-top,0px)]">
-      <motion.div
-        className="absolute inset-0 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-white/[0.07] pointer-events-none"
-        style={{ opacity: bgOpacity }}
-        aria-hidden="true"
-      />
+    <header
+      className={`fixed top-0 inset-x-0 z-50 bg-bg-base/90 backdrop-blur-md border-b border-border-base pt-[env(safe-area-inset-top,0px)] transition-shadow duration-200 ${
+        scrolled ? 'shadow-ds-sm' : ''
+      }`}
+    >
       <nav
-        aria-label="Navegação principal"
-        className="relative max-w-5xl mx-auto px-6 h-16 flex items-center justify-between gap-4"
+        aria-label="Principal"
+        className="relative max-w-6xl mx-auto px-5 sm:px-8 min-h-16 py-2 flex items-center justify-between gap-4"
       >
         <a
           href="#top"
           aria-label="Danilo Chagas, voltar ao início"
-          className="inline-flex items-center min-h-[var(--target-size)] min-w-[var(--target-size)] px-1.5 -ml-1.5 rounded-lg"
+          className="inline-flex items-center min-h-[var(--target-size)] px-1.5 -ml-1.5 rounded-lg hover:opacity-90 transition-opacity duration-200"
         >
           <Logo />
         </a>
 
-        <button
-          type="button"
-          popoverTarget={usePopoverAttr ? 'site-menu' : undefined}
-          popoverTargetAction={usePopoverAttr ? 'toggle' : undefined}
-          onClick={handleFallbackToggle}
-          aria-controls="site-menu"
-          aria-expanded={mobileOpen}
-          aria-label={mobileOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação'}
-          className="menu-toggle-btn md:hidden inline-flex items-center gap-2 min-h-[var(--target-size)] min-w-[var(--target-size)] px-3 rounded-lg bg-white/[0.04] border border-white/15 text-zinc-200 text-sm font-medium hover:bg-white/[0.08] hover:border-white/25 transition-colors cursor-pointer"
-        >
-          {mobileOpen ? (
-            <X size={16} aria-hidden="true" />
-          ) : (
-            <Menu size={16} aria-hidden="true" />
-          )}
-          <span>Menu</span>
-        </button>
-
+        {/* Centered navigation links on desktop, native popover drawer on mobile */}
         <ul
           ref={menuRef}
           id="site-menu"
@@ -161,11 +151,11 @@ export function Navbar() {
             !popoverSupported && !isWide && !mobileOpen
               ? 'hidden md:flex'
               : !popoverSupported && !isWide && mobileOpen
-                ? 'fixed top-[calc(4.5rem+env(safe-area-inset-top,0px))] right-6 left-6 flex flex-col'
+                ? 'fixed top-[calc(4.5rem+env(safe-area-inset-top,0px))] right-5 left-5 flex flex-col'
                 : 'flex-col'
-          } md:flex-row md:static md:flex md:items-center md:gap-1 p-2 md:p-0 rounded-2xl md:rounded-none bg-[#16161a] md:bg-transparent border border-white/15 md:border-0 shadow-2xl md:shadow-none`}
+          } md:flex-row md:static md:flex md:items-center md:gap-1 p-2 md:p-0 rounded-2xl md:rounded-none bg-bg-card md:bg-transparent border border-border-base md:border-0 shadow-ds-xl md:shadow-none`}
         >
-          {LINKS.map((link) => {
+          {NAV_LINKS.map((link) => {
             const id = link.href.slice(1);
             const isActive = active === id;
             return (
@@ -176,20 +166,20 @@ export function Navbar() {
                   aria-current={isActive ? 'location' : undefined}
                   className={`relative flex md:inline-flex items-center justify-between md:justify-center min-h-[var(--target-size)] px-3.5 py-2 md:py-1.5 rounded-lg text-sm transition-colors duration-200 ${
                     isActive
-                      ? 'text-white font-medium bg-violet-500/15 md:bg-transparent'
-                      : 'text-zinc-400 hover:text-white hover:bg-white/[0.05] md:hover:bg-transparent'
+                      ? 'text-fg-base font-semibold bg-bg-teal-soft md:bg-transparent'
+                      : 'text-fg-secondary font-medium hover:text-fg-base hover:bg-bg-subtle md:hover:bg-transparent'
                   }`}
                 >
                   <span>{link.label}</span>
                   {isActive && (
                     <span
                       aria-hidden="true"
-                      className="w-1.5 h-1.5 rounded-full bg-violet-400 md:hidden"
+                      className="w-1.5 h-1.5 rounded-full bg-fg-accent md:hidden"
                     />
                   )}
                   <span
                     aria-hidden="true"
-                    className={`hidden md:block absolute left-3.5 right-3.5 -bottom-0.5 h-0.5 rounded-full bg-violet-400 transition-opacity duration-200 ${
+                    className={`hidden md:block absolute left-3.5 right-3.5 bottom-1.5 border-b-2 border-fg-accent transition-opacity duration-200 ${
                       isActive ? 'opacity-100' : 'opacity-0'
                     }`}
                   />
@@ -198,7 +188,31 @@ export function Navbar() {
             );
           })}
         </ul>
+
+        {/* Right actions: Sun/Moon theme toggle pill + mobile menu trigger */}
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+
+          <button
+            type="button"
+            popoverTarget={usePopoverAttr ? 'site-menu' : undefined}
+            popoverTargetAction={usePopoverAttr ? 'toggle' : undefined}
+            onClick={handleFallbackToggle}
+            aria-controls="site-menu"
+            aria-expanded={mobileOpen}
+            aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'}
+            className="menu-toggle-btn md:hidden inline-flex items-center justify-center size-[var(--target-size)] rounded-xl bg-bg-subtle border border-border-base text-fg-base hover:bg-bg-muted hover:border-border-strong transition-colors duration-200 cursor-pointer"
+          >
+            {mobileOpen ? (
+              <X size={18} aria-hidden="true" />
+            ) : (
+              <Menu size={18} aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </nav>
+
+      <div aria-hidden="true" className="scroll-progress-bar" />
     </header>
   );
 }

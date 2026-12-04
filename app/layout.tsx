@@ -1,39 +1,36 @@
-import type { Metadata, Viewport } from "next";
-import { Analytics } from "@vercel/analytics/next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { MotionProvider } from "@/src/presentation/components/ui/MotionProvider";
-import { PageBackground } from "@/src/presentation/components/ui/PageBackground";
-import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import type { Metadata, Viewport } from 'next';
+import { Analytics } from '@vercel/analytics/next';
+import '@fontsource-variable/montserrat';
+import '@fontsource-variable/jetbrains-mono';
+import { MotionProvider } from '@/src/presentation/components/ui/MotionProvider';
+import './globals.css';
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
-  colorScheme: "dark",
-  viewportFit: "cover",
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a122a' },
+  ],
+  colorScheme: 'light dark',
+  viewportFit: 'cover',
 };
 
 export const metadata: Metadata = {
-  title: "Danilo Chagas | Senior Software Engineer",
-  description: "Portfolio de Danilo Chagas, Senior Software Engineer especialista em Mobile e Full Stack (React Native, Expo, TypeScript, Node.js, NestJS, AWS e GCP).",
+  title: 'Danilo Chagas | Senior Software Engineer',
+  description:
+    'Portfólio de Danilo Chagas, Senior Software Engineer especialista em Mobile e Full Stack (React Native, Expo, TypeScript, Node.js, NestJS, AWS e GCP).',
   openGraph: {
-    title: "Danilo Chagas | Senior Software Engineer",
-    description: "Senior Software Engineer | Mobile & Full Stack | React Native | Expo | TypeScript | Node.js | NestJS | AWS & GCP.",
-    type: "website",
-    locale: "pt_BR",
+    title: 'Danilo Chagas | Senior Software Engineer',
+    description:
+      'Senior Software Engineer | Mobile & Full Stack | React Native | Expo | TypeScript | Node.js | NestJS | AWS & GCP.',
+    type: 'website',
+    locale: 'pt_BR',
   },
   other: {
-    "text-scale": "scale",
+    'text-scale': 'scale',
   },
 };
+
+const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark"){var m=document.querySelector('meta[name="color-scheme"]');if(m){m.content=s;}else{m=document.createElement("meta");m.name="color-scheme";m.content=s;document.head.appendChild(m);}}}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -41,12 +38,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="pt-BR"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">
-        <PageBackground />
+    <html lang="pt-BR" className="h-full antialiased" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="min-h-full flex flex-col bg-bg-base text-fg-base">
         <MotionProvider>{children}</MotionProvider>
         <Analytics />
       </body>
