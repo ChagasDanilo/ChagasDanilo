@@ -49,7 +49,7 @@ export function ContactSection({ profile }: Props) {
     const subject = String(data.get('subject') ?? '').trim() || 'Contato via portfólio';
     const message = String(data.get('message') ?? '').trim();
 
-    const bodyText = `Olá Danilo,\n\n${message}\n\n— ${senderName} (${senderEmail})`;
+    const bodyText = `Olá Danilo,\n\n${message}\n\nEnviado por ${senderName} (${senderEmail})`;
     setSubmittedPayload(`Assunto: ${subject}\n\n${bodyText}`);
 
     const mailtoUrl = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;

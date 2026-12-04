@@ -2,6 +2,7 @@ import {
   Activity,
   ArrowDown,
   ArrowUpRight,
+  Bot,
   Building2,
   Mail,
   MapPin,
@@ -32,11 +33,19 @@ const ENGINEERING_PILLARS = [
   },
   {
     index: '03',
+    title: 'Engenharia de & com IA',
+    summary:
+      'Soluções com RAG, MCP e Agentes autônomos, somadas a Agent Harness, Skills e Second Brain no fluxo de engenharia.',
+    Icon: Bot,
+    tone: 'teal' as const,
+  },
+  {
+    index: '04',
     title: 'Entrega & estabilidade',
     summary:
       'Esteiras CI/CD automatizadas, malha de testes ponta a ponta e governança de observabilidade em produção.',
     Icon: Activity,
-    tone: 'teal' as const,
+    tone: 'navy' as const,
   },
 ] as const;
 
@@ -201,10 +210,10 @@ export function AboutSection({ profile }: Props) {
         </div>
       </div>
 
-      {/* 3 Engineering Focus Pillars */}
+      {/* 4 Engineering Focus Pillars */}
       <ul
         aria-label="Pilares de atuação técnica"
-        className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4"
+        className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
       >
         {ENGINEERING_PILLARS.map(({ index, title, summary, Icon, tone }) => (
           <li

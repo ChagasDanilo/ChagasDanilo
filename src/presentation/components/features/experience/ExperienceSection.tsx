@@ -142,24 +142,30 @@ function ExperienceDossierCard({
 
         {structured.length > 0 && (
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            {structured.map((item, itemIdx) => (
-              <li
-                key={item.label}
-                className="rounded-xl border border-border-base bg-bg-subtle p-4 flex flex-col gap-2"
-              >
-                <div className="flex items-baseline gap-2">
-                  <span className="font-mono text-[11px] font-medium text-fg-accent tabular-nums shrink-0">
-                    {String(itemIdx + 1).padStart(2, '0')}
-                  </span>
-                  <p className="text-xs font-bold uppercase tracking-[0.04em] text-fg-base">
-                    {item.label}
+            {structured.map((item, itemIdx) => {
+              const spanFullRow =
+                structured.length % 2 === 1 && itemIdx === structured.length - 1;
+              return (
+                <li
+                  key={item.label}
+                  className={`${
+                    spanFullRow ? 'sm:col-span-2' : ''
+                  } rounded-xl border border-border-base bg-bg-subtle p-4 flex flex-col gap-2`}
+                >
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-mono text-[11px] font-medium text-fg-accent tabular-nums shrink-0">
+                      {String(itemIdx + 1).padStart(2, '0')}
+                    </span>
+                    <p className="text-xs font-bold uppercase tracking-[0.04em] text-fg-base">
+                      {item.label}
+                    </p>
+                  </div>
+                  <p className="text-xs sm:text-[13.5px] text-fg-secondary leading-relaxed">
+                    {item.body}
                   </p>
-                </div>
-                <p className="text-xs sm:text-[13.5px] text-fg-secondary leading-relaxed">
-                  {item.body}
-                </p>
-              </li>
-            ))}
+                </li>
+              );
+            })}
           </ul>
         )}
 

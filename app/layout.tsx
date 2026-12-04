@@ -17,11 +17,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: 'Danilo Chagas | Senior Software Engineer',
   description:
-    'Portfólio de Danilo Chagas, Senior Software Engineer especialista em Mobile e Full Stack (React Native, Expo, TypeScript, Node.js, NestJS, AWS e GCP).',
+    'Portfólio de Danilo Chagas, Senior Software Engineer especialista em Mobile, Full Stack e Engenharia de IA (React Native, Expo, TypeScript, Node.js, NestJS, Agentes, RAG, MCP, Harness e Skills).',
   openGraph: {
     title: 'Danilo Chagas | Senior Software Engineer',
     description:
-      'Senior Software Engineer | Mobile & Full Stack | React Native | Expo | TypeScript | Node.js | NestJS | AWS & GCP.',
+      'Senior Software Engineer | Mobile, Full Stack & AI Engineering | React Native, Expo, TypeScript, Node.js, Agentes de IA, RAG, MCP & Agent Harness.',
     type: 'website',
     locale: 'pt_BR',
   },

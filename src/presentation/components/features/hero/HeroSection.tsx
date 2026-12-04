@@ -51,7 +51,7 @@ export function HeroSection({ profile, projects }: Props) {
             </h1>
 
             <p className="mt-3 text-lg sm:text-2xl font-bold tracking-[-0.015em] text-fg-base">
-              {`${profile.subtitle} · React Native, Expo & Node.js`}
+              React Native, Node.js &amp; Engenharia de IA
             </p>
 
             <p className="mt-5 text-[15px] sm:text-base text-fg-secondary max-w-[52ch] leading-relaxed">

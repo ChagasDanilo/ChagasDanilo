@@ -11,10 +11,10 @@ export class StaticPortfolioRepository implements IPortfolioRepository {
     return {
       name: 'Danilo Chagas',
       title: 'Senior Software Engineer',
-      subtitle: 'Mobile & Full Stack',
-      bio: `Engenheiro de Software Sênior com quase 9 anos de trajetória no desenvolvimento de sistemas, especializado no ecossistema Mobile e Full Stack com foco em performance, resiliência e produtos em escala.
+      subtitle: 'Mobile, Full Stack & AI Engineering',
+      bio: `Engenheiro de Software Sênior com quase 9 anos de trajetória no desenvolvimento de sistemas, especializado em Mobile, Full Stack e Engenharia de IA. Construo produtos com agentes, RAG e MCP e potencializo entregas com fluxos AI-first.
         Minha base técnica foi construída no desenvolvimento de sistemas ERP de missão crítica e alta confiabilidade.
-        Hoje, conduzo a liderança técnica e o ciclo completo de engenharia de software, atuando desde o alinhamento estratégico com stakeholders de produto até a arquitetura de APIs BFF, esteiras automatizadas de CI/CD e governança de observabilidade.`,
+        Hoje, conduzo a liderança técnica e o ciclo completo de engenharia de software, atuando desde o alinhamento estratégico com produto até a arquitetura de APIs BFF, esteiras automatizadas de CI/CD, observabilidade e ecossistemas de desenvolvimento de e com IA (agentes autônomos, servidores MCP, pipelines RAG, Second Brain, Skills e Agent Harness).`,
       avatarUrl: 'https://avatars.githubusercontent.com/u/38306914?v=4',
       location: 'Brasil',
       company: 'MoveEdu',
@@ -134,6 +134,7 @@ export class StaticPortfolioRepository implements IPortfolioRepository {
           'Qualidade de Software: Estruturação da malha de testes unitários e de integração com Jest e React Testing Library, aliada a testes ponta a ponta com Maestro integrados ao CI/CD, blindando fluxos críticos transacionais e de autenticação contra regressões.',
           'Observabilidade e Confiabilidade: Condução do monitoramento de estabilidade e telemetria em tempo real com Sentry, Crashlytics e Google Analytics, mantendo a taxa de sessões livres de falhas (crash-free) consistentemente acima de 99% em produção.',
           'Processos de Engenharia: Introdução da prática de Spec-Driven Development na equipe, padronizando contratos técnicos antes da codificação e eliminando gargalos de comunicação entre produto e engenharia.',
+          'Engenharia de & com IA: Arquitetura de fluxos AI-first com Agent Harness, Skills reutilizáveis, subagentes, servidores MCP, bases de conhecimento (Second Brain) e pipelines RAG, acelerando o ciclo de engenharia com alto rigor técnico.',
         ],
         techStack: [
           'React Native',
@@ -142,6 +143,10 @@ export class StaticPortfolioRepository implements IPortfolioRepository {
           'TypeScript',
           'Node.js',
           'NestJS',
+          'AI Agents',
+          'MCP',
+          'RAG',
+          'Agent Harness',
           'EAS Workflows',
           'Jest',
           'Maestro',
@@ -191,6 +196,18 @@ export class StaticPortfolioRepository implements IPortfolioRepository {
 
   getSkills(): Skill[] {
     return [
+      { name: 'Agentes de IA', level: 'expert', category: 'ai' },
+      { name: 'MCP (Model Context Protocol)', level: 'expert', category: 'ai' },
+      { name: 'Agent Harness', level: 'expert', category: 'ai' },
+      { name: 'Skills & Subagentes', level: 'expert', category: 'ai' },
+      { name: 'Context Engineering', level: 'expert', category: 'ai' },
+      { name: 'Spec-Driven AI Workflows', level: 'expert', category: 'ai' },
+      { name: 'RAG (Retrieval-Augmented Generation)', level: 'advanced', category: 'ai' },
+      { name: 'Second Brain & Knowledge Base', level: 'advanced', category: 'ai' },
+      { name: 'Tool Calling & Orquestração', level: 'advanced', category: 'ai' },
+      { name: 'Prompt Engineering & Evals', level: 'advanced', category: 'ai' },
+      { name: 'LLMs (Claude, Gemini, OpenAI)', level: 'advanced', category: 'ai' },
+
       { name: 'React Native', level: 'expert', category: 'mobile' },
       { name: 'Expo', level: 'expert', category: 'mobile' },
       { name: 'Expo Router', level: 'expert', category: 'mobile' },

@@ -234,7 +234,7 @@ export function ProjectsSection({ projects }: Props) {
         </div>
       )}
 
-      {/* Web, Open Source & Institutional — Architectural Index Ledger */}
+      {/* Web, Open Source & Institutional: Architectural Index Ledger */}
       {showIndexed && indexedProjects.length > 0 && (
         <div className={showApps ? 'mt-14' : ''}>
           <div className="flex items-center justify-between gap-4 mb-4">
