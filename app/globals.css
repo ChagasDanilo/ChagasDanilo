@@ -47,6 +47,8 @@
   --sem-bg-card: #ffffff;
   --sem-bg-muted: var(--ds-slate-100);
   --sem-bg-input: var(--ds-slate-50);
+  /* Navy band used by the hero and the contact block in both themes */
+  --sem-bg-brand: var(--ds-navy-600);
   --sem-bg-navy-soft: var(--ds-navy-50);
   --sem-bg-teal-soft: var(--ds-teal-50);
   --sem-bg-primary: var(--ds-navy-600);
@@ -98,6 +100,7 @@
     --sem-bg-card: var(--ds-navy-800);
     --sem-bg-muted: var(--ds-navy-700);
     --sem-bg-input: var(--ds-navy-850);
+    --sem-bg-brand: var(--ds-navy-800);
     --sem-bg-navy-soft: var(--ds-navy-700);
     --sem-bg-teal-soft: var(--ds-teal-800);
     --sem-bg-primary: var(--ds-teal-600);
@@ -150,6 +153,7 @@
     --sem-bg-card: light-dark(#ffffff, #132040);
     --sem-bg-muted: light-dark(#eef0f4, #1c2f54);
     --sem-bg-input: light-dark(#f8f9fb, #0f1a36);
+    --sem-bg-brand: light-dark(#253e6e, #132040);
     --sem-bg-navy-soft: light-dark(#eef1f8, #1c2f54);
     --sem-bg-teal-soft: light-dark(#edfaf7, #063c38);
     --sem-bg-primary: light-dark(#253e6e, #0b7369);
@@ -230,6 +234,7 @@
   --color-bg-card: var(--sem-bg-card);
   --color-bg-muted: var(--sem-bg-muted);
   --color-bg-input: var(--sem-bg-input);
+  --color-bg-brand: var(--sem-bg-brand);
   --color-bg-navy-soft: var(--sem-bg-navy-soft);
   --color-bg-teal-soft: var(--sem-bg-teal-soft);
   --color-bg-primary: var(--sem-bg-primary);
@@ -322,11 +327,6 @@ li {
   }
 }
 
-/* Non-intrusive form validation state */
-:where(input, textarea):user-invalid {
-  border-color: #dc2626;
-}
-
 /* Theme toggle icon visibility (works cleanly even before/without JS hydration) */
 .theme-indicator-dark {
   display: none;
@@ -361,21 +361,6 @@ li {
   display: inline-flex;
 }
 
-/* BrandMark ring automatically adapts on dark surfaces */
-.brand-mark-ring {
-  box-shadow: 0 0 0 1px rgb(37 62 110 / 0.12);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .brand-mark-ring {
-    box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.28);
-  }
-}
-
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .brand-mark-ring {
-  box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.28);
-}
-
 /* Skip link */
 .skip-link {
   position: fixed;
@@ -397,119 +382,15 @@ li {
   transform: translateY(0);
 }
 
-/* Scroll-driven reading progress bar */
-.scroll-progress-bar {
-  position: absolute;
-  inset-inline: 0;
-  inset-block-end: -1px;
-  block-size: 2px;
-  background: var(--sem-fg-accent);
-  transform-origin: 0 50%;
-  transform: scaleX(0);
-  pointer-events: none;
-}
-
+/* Restrained entrance for the hero, only when motion is welcome */
 @media (prefers-reduced-motion: no-preference) {
-  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
-    @keyframes ds-scroll-progress {
-      from {
-        transform: scaleX(0);
-      }
-      to {
-        transform: scaleX(1);
-      }
+  .hero-enter {
+    animation: hero-enter 500ms var(--ease-ds) both;
+  }
+
+  @keyframes hero-enter {
+    from {
+      transform: translateY(12px);
     }
-
-    .scroll-progress-bar {
-      animation: ds-scroll-progress auto linear both;
-      animation-timeline: scroll(root block);
-      animation-range: 0% 100%;
-    }
-  }
-}
-
-/* Desenvolve Tech restrained card hover elevation */
-.ds-card-interactive {
-  transition:
-    box-shadow var(--duration-base) var(--ease-ds),
-    border-color var(--duration-base) var(--ease-ds),
-    transform var(--duration-base) var(--ease-ds);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .ds-card-interactive:hover {
-    transform: translateY(-3px);
-  }
-}
-
-/* Responsive mobile navigation popover */
-@media (max-width: 767px) {
-  .menu-toggle-btn {
-    anchor-name: --menu-button;
-  }
-
-  .site-menu[popover] {
-    position: fixed;
-    inset: auto;
-    inset-block-start: calc(4.25rem + env(safe-area-inset-top, 0px));
-    inset-inline-end: max(1.25rem, env(safe-area-inset-right, 0px));
-    inline-size: min(86dvw, 20rem);
-    max-inline-size: calc(100dvw - 2rem);
-    max-block-size: calc(100dvh - 6rem);
-    margin: 0.5rem 0 0;
-    overflow-y: auto;
-  }
-
-  @supports (inset-block-start: anchor(bottom)) {
-    .site-menu[popover] {
-      inset-block-start: anchor(--menu-button bottom);
-      inset-inline-end: anchor(--menu-button right);
-    }
-  }
-
-  .site-menu[popover]:where(:popover-open, .\:popover-open) {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .site-menu[popover]::backdrop {
-    background: rgb(5 9 19 / 0.45);
-    backdrop-filter: blur(2px);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .site-menu[popover] {
-      opacity: 0;
-      translate: 0 -8px;
-      transition:
-        opacity 180ms var(--ease-ds),
-        translate 180ms var(--ease-ds),
-        display 180ms var(--ease-ds),
-        overlay 180ms var(--ease-ds);
-      transition-behavior: allow-discrete;
-    }
-
-    .site-menu[popover]:where(:popover-open, .\:popover-open) {
-      opacity: 1;
-      translate: 0 0;
-    }
-
-    @starting-style {
-      .site-menu[popover]:where(:popover-open, .\:popover-open) {
-        opacity: 0;
-        translate: 0 -8px;
-      }
-    }
-  }
-}
-
-/* Subgrid alignment for project cards */
-@media (min-width: 768px) {
-  .projects-subgrid-card {
-    grid-row: span 5;
-    display: grid;
-    grid-template-rows: auto auto 1fr auto auto;
-    grid-template-rows: subgrid;
-    row-gap: 0.875rem;
   }
 }
