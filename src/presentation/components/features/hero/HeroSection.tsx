@@ -121,7 +121,7 @@ export function HeroSection({ profile, projects }: Props) {
               <div className="relative aspect-[4/4.5] w-full overflow-hidden rounded-[2rem] border-2 border-border-strong bg-bg-card shadow-ds-xl">
                 <Image
                   src={profile.avatarUrl}
-                  alt={profile.name}
+                  alt={`Foto de ${profile.name}, ${profile.title}`}
                   width={420}
                   height={472}
                   priority

@@ -3,6 +3,7 @@ import { Analytics } from '@vercel/analytics/next';
 import '@fontsource-variable/montserrat';
 import '@fontsource-variable/jetbrains-mono';
 import { MotionProvider } from '@/src/presentation/components/ui/MotionProvider';
+import { siteConfig } from '@/src/presentation/seo/siteConfig';
 import './globals.css';
 
 export const viewport: Viewport = {
@@ -15,15 +16,25 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'Danilo Chagas | Senior Software Engineer',
-  description:
-    'Portfólio de Danilo Chagas, Senior Software Engineer especialista em Mobile, Full Stack e Engenharia de IA (React Native, Expo, TypeScript, Node.js, NestJS, Agentes, RAG, MCP, Harness e Skills).',
+  metadataBase: new URL(siteConfig.url),
+  title: siteConfig.title,
+  description: siteConfig.description,
+  applicationName: siteConfig.name,
+  authors: [{ name: siteConfig.fullName, url: siteConfig.url }],
+  creator: siteConfig.fullName,
+  publisher: siteConfig.fullName,
   openGraph: {
-    title: 'Danilo Chagas | Senior Software Engineer',
-    description:
-      'Senior Software Engineer | Mobile, Full Stack & AI Engineering | React Native, Expo, TypeScript, Node.js, Agentes de IA, RAG, MCP & Agent Harness.',
+    title: siteConfig.title,
+    description: siteConfig.description,
+    url: '/',
+    siteName: siteConfig.name,
     type: 'website',
-    locale: 'pt_BR',
+    locale: siteConfig.locale,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: siteConfig.title,
+    description: siteConfig.description,
   },
   other: {
     'text-scale': 'scale',
@@ -38,7 +49,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className="h-full antialiased" suppressHydrationWarning>
+    <html lang={siteConfig.language} className="h-full antialiased" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>

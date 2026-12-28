@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { StaticPortfolioRepository } from '@/src/infrastructure/repositories/StaticPortfolioRepository';
 import { GetPortfolioDataUseCase } from '@/src/application/use-cases/GetPortfolioDataUseCase';
 import { Navbar } from '@/src/presentation/components/features/navbar/Navbar';
@@ -9,6 +10,22 @@ import { ExperienceSection } from '@/src/presentation/components/features/experi
 import { CertificatesSection } from '@/src/presentation/components/features/certificates/CertificatesSection';
 import { ContactSection } from '@/src/presentation/components/features/contact/ContactSection';
 import { Footer } from '@/src/presentation/components/features/footer/Footer';
+import { buildStructuredData } from '@/src/presentation/seo/buildStructuredData';
+
+// Page-level on purpose: in the layout these would leak into the 404 page.
+export const metadata: Metadata = {
+  alternates: {
+    canonical: '/',
+    types: { 'text/plain': [{ url: '/llms.txt', title: 'Versão para agentes de IA' }] },
+  },
+  robots: {
+    index: true,
+    follow: true,
+    'max-image-preview': 'large',
+    'max-snippet': -1,
+    'max-video-preview': -1,
+  },
+};
 
 export default function Home() {
   const repository = new StaticPortfolioRepository();
@@ -17,6 +34,12 @@ export default function Home() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(buildStructuredData(data)).replace(/</g, '\\u003c'),
+        }}
+      />
       <a href="#main-content" className="skip-link">
         Pular para o conteúdo principal
       </a>

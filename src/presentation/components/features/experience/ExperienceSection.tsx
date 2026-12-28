@@ -1,6 +1,6 @@
 'use client';
 
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { ChevronRight, Layers, LayoutList } from 'lucide-react';
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { Badge } from '@/src/presentation/components/ui/Badge';
@@ -211,8 +211,6 @@ export function ExperienceSection({ experiences }: Props) {
   const [showAll, setShowAll] = useState(false);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
-  const activeExp = experiences[selectedIndex] ?? experiences[0];
-
   const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     const count = experiences.length;
     if (count === 0) return;
@@ -292,6 +290,7 @@ export function ExperienceSection({ experiences }: Props) {
                   role="tab"
                   id={`exp-tab-${exp.id}`}
                   aria-selected={isSelected}
+                  aria-controls={`exp-panel-${exp.id}`}
                   tabIndex={isSelected ? 0 : -1}
                   onClick={() => setSelectedIndex(idx)}
                   onKeyDown={(e) => handleKeyDown(e, idx)}
@@ -346,26 +345,24 @@ export function ExperienceSection({ experiences }: Props) {
 
           {/* Right active dossier panel */}
           <div className="lg:col-span-8 min-w-0">
-            {activeExp && (
-              <AnimatePresence mode="wait" initial={false}>
+            {/* Inactive panels stay in the HTML so crawlers can index every experience */}
+            {experiences.map((exp, idx) => {
+              const isSelected = idx === selectedIndex;
+              return (
                 <motion.div
-                  key={activeExp.id}
+                  key={exp.id}
                   role="tabpanel"
-                  id={`exp-panel-${activeExp.id}`}
-                  aria-labelledby={`exp-tab-${activeExp.id}`}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={{ duration: 0.18, ease: EASE_DS }}
+                  id={`exp-panel-${exp.id}`}
+                  aria-labelledby={`exp-tab-${exp.id}`}
+                  hidden={!isSelected}
+                  initial={false}
+                  animate={isSelected ? { opacity: 1, y: 0 } : { opacity: 0, y: 6 }}
+                  transition={{ duration: isSelected ? 0.18 : 0, ease: EASE_DS }}
                 >
-                  <ExperienceDossierCard
-                    exp={activeExp}
-                    index={selectedIndex}
-                    prominent
-                  />
+                  <ExperienceDossierCard exp={exp} index={idx} prominent />
                 </motion.div>
-              </AnimatePresence>
-            )}
+              );
+            })}
           </div>
         </div>
       )}
