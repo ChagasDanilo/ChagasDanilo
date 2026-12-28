@@ -5,7 +5,7 @@ export const siteConfig = {
   fullName: 'Danilo Chagas Amorim',
   title: 'Danilo Chagas | Engenheiro de Software Sênior, Mobile e IA',
   description:
-    'Engenheiro de Software Sênior em Mobile, Full Stack e IA: React Native, Expo, Node.js, NestJS, agentes, RAG e MCP. Conheça os apps publicados e a trajetória.',
+    'Danilo Chagas, Engenheiro de Software Sênior (Senior Software Engineer) em React Native, Expo, Node.js, Next.js e IA. Conheça meus serviços, apps e projetos.',
   locale: 'pt_BR',
   language: 'pt-BR',
 } as const;

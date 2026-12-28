@@ -1,23 +1,16 @@
 import type { PortfolioData } from '@/src/application/use-cases/GetPortfolioDataUseCase';
 import type { Project } from '@/src/domain/entities/Project';
-import type { Skill } from '@/src/domain/entities/Skill';
 import { absoluteUrl, siteConfig } from '@/src/presentation/seo/siteConfig';
 
-const SKILL_CATEGORY_LABELS: Record<Skill['category'], string> = {
-  ai: 'Engenharia de IA',
-  mobile: 'Mobile',
-  frontend: 'Front-end',
-  backend: 'Back-end',
-  architecture: 'Arquitetura e práticas',
-  cloud: 'Cloud e plataformas',
-  tools: 'Testes, telemetria e lojas',
-  cicd: 'CI/CD e deploy',
-  legacy: 'Base ERP e legado',
-};
+const PROJECT_GROUPS: { title: string; category: Project['category'] }[] = [
+  { title: 'Produtos próprios', category: 'product' },
+  { title: 'Projetos na MoveEdu', category: 'employer' },
+  { title: 'Outros projetos', category: 'other' },
+];
 
 function formatProject(project: Project): string {
   const links = [
-    project.url && project.url !== project.repoUrl && `[Site](${project.url})`,
+    project.url && `[Site](${project.url})`,
     project.androidUrl && `[Google Play](${project.androidUrl})`,
     project.iosUrl && `[App Store](${project.iosUrl})`,
     project.repoUrl && `[GitHub](${project.repoUrl})`,
@@ -28,6 +21,7 @@ function formatProject(project: Project): string {
     '',
     project.description,
     '',
+    ...(project.note ? [`- Situação: ${project.note}`] : []),
     `- Tecnologias: ${project.techStack.join(', ')}`,
     ...(links.length > 0 ? [`- Links: ${links.join(' · ')}`] : []),
   ].join('\n');
@@ -38,20 +32,10 @@ export function buildLlmsTxt({
   profile,
   projects,
   experiences,
-  skills,
+  services,
   certificates,
   education,
 }: PortfolioData): string {
-  const bio = profile.bio
-    .split('\n')
-    .map((line) => line.trim())
-    .filter(Boolean);
-
-  const skillLines = Object.entries(SKILL_CATEGORY_LABELS).map(([category, label]) => {
-    const names = skills.filter((skill) => skill.category === category).map((skill) => skill.name);
-    return `- ${label}: ${names.join(', ')}`;
-  });
-
   const { github, linkedin, email } = profile.socialLinks;
 
   const sections = [
@@ -60,21 +44,32 @@ export function buildLlmsTxt({
     [
       '## Sobre este site',
       '',
-      `${absoluteUrl()} é o portfólio profissional de ${profile.name}. É um site de página única, em português do Brasil, que reúne perfil, competências, projetos e aplicativos publicados, experiência profissional, formação e contato. Este arquivo traz o mesmo conteúdo em Markdown para consulta por agentes de IA.`,
+      `${absoluteUrl()} é o portfólio profissional de ${profile.name}. É um site de página única, em português do Brasil, que reúne perfil, serviços, projetos, experiência profissional, formação e contato. Este arquivo traz o mesmo conteúdo em Markdown para consulta por agentes de IA.`,
     ].join('\n'),
     [
       '## Perfil',
       '',
       `- Nome: ${siteConfig.fullName}`,
-      `- Cargo: ${profile.title} (${profile.subtitle})`,
+      `- Cargo: ${profile.title} (${profile.internationalTitle})`,
+      `- Foco: ${profile.focus}`,
       `- Empresa atual: ${profile.company}`,
       `- Localização: ${profile.location}`,
-      `- Destaques: ${profile.highlights.join('; ')}`,
       '',
-      bio.join('\n\n'),
+      profile.bio,
     ].join('\n'),
-    ['## Competências', '', ...skillLines].join('\n'),
-    ['## Projetos e aplicativos', ...projects.map(formatProject)].join('\n\n'),
+    [
+      '## Serviços',
+      '',
+      ...services.map(
+        ({ name, summary, technologies }) => `- ${name}: ${summary} (${technologies.join(', ')})`,
+      ),
+    ].join('\n'),
+    ...PROJECT_GROUPS.map(({ title, category }) =>
+      [
+        `## ${title}`,
+        ...projects.filter((project) => project.category === category).map(formatProject),
+      ].join('\n\n'),
+    ),
     [
       '## Experiência profissional',
       ...experiences.map((experience) =>
@@ -100,7 +95,7 @@ export function buildLlmsTxt({
       `- [Portfólio](${absoluteUrl()}): página principal`,
       `- [LinkedIn](${linkedin}): perfil profissional`,
       `- [GitHub](${github}): código aberto`,
-      ...(email ? [`- [Email](mailto:${email}): ${email}`] : []),
+      `- [Email](mailto:${email}): ${email}`,
     ].join('\n'),
   ];
 

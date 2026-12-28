@@ -15,7 +15,7 @@ const PAGE_ID = absoluteUrl('/#profile-page');
 export function buildStructuredData({
   profile,
   projects,
-  skills,
+  services,
   certificates,
   education,
 }: PortfolioData) {
@@ -48,13 +48,13 @@ export function buildStructuredData({
         name: profile.name,
         alternateName: siteConfig.fullName,
         url: absoluteUrl(),
-        image: profile.avatarUrl,
-        jobTitle: profile.title,
-        description: siteConfig.description,
+        image: absoluteUrl(profile.avatarPath),
+        jobTitle: [profile.title, profile.internationalTitle],
+        description: profile.bio,
         homeLocation: { '@type': 'Place', name: profile.location },
         worksFor: { '@type': 'Organization', name: profile.company },
         sameAs: [profile.socialLinks.linkedin, profile.socialLinks.github],
-        knowsAbout: skills.map((skill) => skill.name),
+        knowsAbout: [...new Set(services.flatMap((service) => service.technologies))],
         alumniOf: education.map((item) => ({
           '@type': 'EducationalOrganization',
           name: item.institution,
@@ -77,7 +77,7 @@ export function buildStructuredData({
           name: project.name,
           description: project.description,
           keywords: project.techStack.join(', '),
-          contributor: { '@id': PERSON_ID },
+          [project.category === 'product' ? 'creator' : 'contributor']: { '@id': PERSON_ID },
           ...(url && { url }),
           ...(sameAs.length > 0 && { sameAs }),
         };

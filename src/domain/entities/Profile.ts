@@ -1,18 +1,18 @@
 export interface SocialLinks {
   github: string;
   linkedin: string;
-  email?: string;
+  email: string;
 }
 
 export interface Profile {
   name: string;
   title: string;
-  subtitle: string;
+  /** English job title, the term many recruiters search for. */
+  internationalTitle: string;
+  focus: string;
   bio: string;
-  avatarUrl: string;
+  avatarPath: string;
   location: string;
   company: string;
-  /** Short production-impact facts shown alongside the hero showcase. */
-  highlights: string[];
   socialLinks: SocialLinks;
 }

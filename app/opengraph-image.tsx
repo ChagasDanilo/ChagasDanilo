@@ -7,16 +7,15 @@ export const alt = `${siteConfig.name}, Engenheiro de Software Sênior: Mobile, 
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-const FONT_DIR = 'node_modules/@fontsource/montserrat/files';
-const TOPICS = ['React Native', 'Node.js', 'Agentes de IA', 'RAG', 'MCP'];
+const FONT_DIR = 'assets/fonts';
+const TOPICS = ['React Native', 'Expo', 'Node.js', 'Next.js', 'IA'];
 
 export default async function OpenGraphImage() {
-  const [medium, extraBold, brandMark] = await Promise.all([
+  const [medium, extraBold, portrait] = await Promise.all([
     readFile(join(process.cwd(), FONT_DIR, 'montserrat-latin-500-normal.woff')),
     readFile(join(process.cwd(), FONT_DIR, 'montserrat-latin-800-normal.woff')),
-    readFile(join(process.cwd(), 'public/favicon.png'), 'base64'),
+    readFile(join(process.cwd(), 'public/danilo-chagas.png'), 'base64'),
   ]);
-  const [firstName, ...lastNames] = siteConfig.name.split(' ');
 
   return new ImageResponse(
     (
@@ -28,33 +27,37 @@ export default async function OpenGraphImage() {
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: 72,
-          backgroundColor: '#0a122a',
+          backgroundColor: '#253e6e',
           color: '#ffffff',
           fontFamily: 'Montserrat',
           fontWeight: 500,
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 20, fontSize: 28 }}>
-          <img src={`data:image/png;base64,${brandMark}`} alt="" width={64} height={64} />
-          <span style={{ color: '#adbce1' }}>{new URL(siteConfig.url).host}</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 28, fontSize: 30 }}>
+          <img
+            src={`data:image/png;base64,${portrait}`}
+            alt=""
+            width={120}
+            height={120}
+            style={{ borderRadius: 20 }}
+          />
+          <span style={{ color: '#d5ddf0' }}>{new URL(siteConfig.url).host}</span>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div
             style={{
               display: 'flex',
-              gap: 28,
               fontSize: 112,
               fontWeight: 800,
               letterSpacing: '-0.035em',
               lineHeight: 1.05,
             }}
           >
-            <span>{firstName}</span>
-            <span style={{ color: '#4dcfbb' }}>{lastNames.join(' ')}</span>
+            {siteConfig.name}
           </div>
-          <span style={{ marginTop: 24, fontSize: 40 }}>Engenheiro de Software Sênior</span>
-          <span style={{ marginTop: 8, fontSize: 32, color: '#adbce1' }}>
+          <span style={{ marginTop: 24, fontSize: 40, color: '#8ee5d4' }}>Engenheiro de Software Sênior</span>
+          <span style={{ marginTop: 8, fontSize: 32, color: '#d5ddf0' }}>
             Mobile, Full Stack e Engenharia de IA
           </span>
         </div>
@@ -66,9 +69,8 @@ export default async function OpenGraphImage() {
               style={{
                 padding: '12px 24px',
                 borderRadius: 14,
-                border: '1px solid #253e6e',
-                backgroundColor: '#132040',
-                color: '#8ee5d4',
+                backgroundColor: '#1c2f54',
+                color: '#ffffff',
                 fontSize: 24,
               }}
             >

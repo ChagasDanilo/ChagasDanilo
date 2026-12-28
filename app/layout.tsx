@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from 'next';
 import { Analytics } from '@vercel/analytics/next';
 import '@fontsource-variable/montserrat';
 import '@fontsource-variable/jetbrains-mono';
-import { MotionProvider } from '@/src/presentation/components/ui/MotionProvider';
 import { siteConfig } from '@/src/presentation/seo/siteConfig';
 import './globals.css';
 
@@ -54,7 +53,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="min-h-full flex flex-col bg-bg-base text-fg-base">
-        <MotionProvider>{children}</MotionProvider>
+        {children}
         <Analytics />
       </body>
     </html>
